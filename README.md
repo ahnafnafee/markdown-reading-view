@@ -33,4 +33,17 @@ GitHub Actions builds and tests changes. A successful build on `main` publishes 
 
 ## Troubleshooting
 
+### Blank Mermaid diagrams
+
+VS Code 1.121 and later include **Mermaid Markdown Features**. If a diagram
+appears as blank space and **Markdown Preview Mermaid Support**
+(`bierner.markdown-mermaid`) is also installed, the two renderers can conflict.
+See the [VS Code release notes](https://code.visualstudio.com/updates/v1_121/#_mermaid-diagrams-in-markdown-preview-and-notebooks).
+
+In Extensions, search for `@id:bierner.markdown-mermaid`. Open its gear menu
+and choose **Disable (Workspace)**. Keep the built-in **Mermaid Markdown
+Features** enabled, then reload the window and reopen the preview.
+
+### Blank preview with a service-worker error
+
 If VS Code displays a service-worker registration error in a blank preview, close all VS Code windows and start it again. This error can occur while VS Code is starting its webview. See the [upstream issue](https://github.com/microsoft/vscode/issues/335295).
