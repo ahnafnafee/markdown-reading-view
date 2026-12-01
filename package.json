@@ -1,0 +1,59 @@
+{
+  "name": "markdown-reading-view",
+  "displayName": "Markdown Reading View",
+  "description": "Centers Markdown previews, adds light and dark themes, and renders authorized GitHub repository images.",
+  "publisher": "local",
+  "version": "1.1.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "markdown.previewStyles": [
+      "./preview.css"
+    ],
+    "markdown.previewScripts": [
+      "./preview.js"
+    ],
+    "markdown.markdownItPlugins": true,
+    "commands": [
+      {
+        "command": "markdownReadingView.authorizeGitHubImages",
+        "title": "Authorize GitHub Images",
+        "category": "Markdown Reading View"
+      }
+    ]
+  },
+  "files": [
+    "preview.css",
+    "preview.js",
+    "extension.js",
+    "github-images.js"
+  ],
+  "main": "./extension.js",
+  "repository": {
+    "url": "https://github.com/ahnafnafee/markdown-reading-view.git",
+    "type": "git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "package:vsix": "vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

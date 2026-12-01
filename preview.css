@@ -1,0 +1,121 @@
+:root {
+    color-scheme: light;
+    --reading-width: 48rem;
+    --reading-background: light-dark(#fdfdfc, #161b22);
+    --reading-text: light-dark(#25282e, #e6edf3);
+    --reading-muted: light-dark(#535e6b, #b4beca);
+    --reading-border: light-dark(#ccd2d9, #465261);
+    --reading-surface: light-dark(#f1f3f5, #232b36);
+    --reading-accent: light-dark(#175399, #8bbcf8);
+    --reading-string: light-dark(#823337, #fac0a8);
+    --reading-number: light-dark(#405913, #c1d991);
+    --reading-comment: light-dark(#416558, #a5c4a8);
+    --reading-symbol: light-dark(#684098, #dab4f5);
+}
+
+:root[data-markdown-reading-theme="dark"] {
+    color-scheme: dark;
+}
+
+html {
+    padding: 0;
+    background: var(--reading-background);
+}
+
+body {
+    --vscode-editor-background: var(--reading-background);
+    --vscode-editor-foreground: var(--reading-text);
+    --vscode-textCodeBlock-background: var(--reading-surface);
+    --vscode-widget-border: var(--reading-border);
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 4vw, 3rem) 3rem;
+    background: var(--reading-background);
+    color: var(--reading-text);
+}
+
+.markdown-body,
+.markdown-reading-toolbar {
+    max-inline-size: var(--reading-width);
+    margin-inline: auto;
+}
+
+.markdown-reading-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: 1.25rem;
+}
+
+.markdown-reading-theme-button {
+    appearance: none;
+    border: 1px solid var(--reading-border);
+    border-radius: 0.4rem;
+    padding: 0.35em 0.8em;
+    background: var(--reading-background);
+    color: var(--reading-text);
+    font: 600 0.75rem/1.5 var(--markdown-font-family, system-ui, sans-serif);
+    cursor: pointer;
+}
+
+.markdown-reading-theme-button:hover {
+    background: var(--reading-surface);
+}
+
+.markdown-reading-theme-button:focus-visible {
+    outline: 2px solid var(--reading-accent);
+    outline-offset: 2px;
+}
+
+.markdown-body > :first-child {
+    margin-block-start: 0;
+}
+
+.markdown-body a {
+    color: var(--reading-accent);
+}
+
+.markdown-body :is(h1, h2, hr, th, td) {
+    border-color: var(--reading-border);
+}
+
+.markdown-body blockquote {
+    background: var(--reading-surface);
+    border-color: var(--reading-border);
+    color: var(--reading-muted);
+}
+
+.markdown-body :not(pre) > code {
+    background: var(--reading-surface);
+    color: var(--reading-text);
+}
+
+.markdown-body table {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+.markdown-body :is(.hljs-keyword, .hljs-selector-tag, .hljs-link, .hljs-type, .hljs-built_in, .hljs-title) {
+    color: var(--reading-accent);
+}
+
+.markdown-body :is(.hljs-string, .hljs-meta-string, .hljs-regexp, .hljs-template-tag) {
+    color: var(--reading-string);
+}
+
+.markdown-body :is(.hljs-number, .hljs-literal, .hljs-class) {
+    color: var(--reading-number);
+}
+
+.markdown-body :is(.hljs-comment, .hljs-quote, .hljs-doctag) {
+    color: var(--reading-comment);
+}
+
+.markdown-body :is(.hljs-symbol, .hljs-name, .hljs-tag, .hljs-attr, .hljs-attribute, .hljs-variable,
+    .hljs-template-variable, .hljs-builtin-name, .hljs-section, .hljs-bullet, .hljs-selector-id, .hljs-selector-class) {
+    color: var(--reading-symbol);
+}
+
+.markdown-body :is(.hljs-subst, .hljs-function, .hljs-params, .hljs-formula, .hljs-meta,
+    .hljs-meta-keyword, .hljs-selector-attr, .hljs-selector-pseudo) {
+    color: var(--reading-text);
+}
